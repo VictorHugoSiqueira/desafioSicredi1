@@ -4,6 +4,8 @@ import java.net.URI;
 
 public class ApiConstants {
 
+    public static final String BASE_URL = "https://dummyjson.com";
+
     // Endpoints
     public static final String TEST_ENDPOINT = "/test";
     public static final String GET_USERS_ENDPOINT = "/users";
@@ -15,13 +17,16 @@ public class ApiConstants {
 
     // Auth Endpoints
     public static final String AUTH_LOGIN = "/auth/login";
+    public static final String AUTH_PRODUCTS = "/auth/products";
 
     // Status Codes
     public static final int STATUS_OK = 200;
-    public static final int STATUS_CREATED = 201; // defeito, deveria estar retornando 201
-    public static final int STATUS_NO_CONTENT = 204;
+    public static final int STATUS_CREATED = 201;
     public static final int STATUS_BAD_REQUEST = 400;
     public static final int STATUS_NOT_FOUND = 404;
+    public static final int STATUS_FORBIDDEN = 403;
+    public static final int STATUS_UNAUTHORIZED = 401;
+
 
     // Headers
     public static final String CONTENT_TYPE = "Content-Type";
@@ -43,7 +48,6 @@ public class ApiConstants {
     public static final String USER1_IBAN = "GB74MH2UZLR9TRPHYNU8F8";
     public static final String USER1_EXPIRATION = "05/28";
 
-
     // Test Data - Second User
     public static final int USER2_ID = 2;
     public static final String USER2_FIRST_NAME = "Michael";
@@ -59,7 +63,6 @@ public class ApiConstants {
     public static final String USER2_BANK_CURRENCY = "USD";
     public static final String USER2_IBAN = "DE26362283149158045865";
 
-
     // Credenciais válidas
     public static final String VALID_USERNAME = "emilys";
     public static final String VALID_PASSWORD = "emilyspass";
@@ -74,17 +77,17 @@ public class ApiConstants {
     // ========== MENSAGENS DE ERRO ==========
     public static final String ERROR_INVALID_CREDENTIALS = "Invalid credentials";
     public static final String ERROR_USER_NOT_FOUND = "User not found";
+    public static final String ERROR_JWT = "Invalid/Expired Token!";
+    public static final String ERROR_AUTH_PROBLEM = "Authentication Problem";
 
     public static final String ACCEPT = "Accept";
 
     // ========== TIME CONSTANTS ==========
-    public static final int REQUEST_TIMEOUT = 10000; // 10 segundos
-    public static final int TOKEN_EXPIRATION_BUFFER = 300000; // 5 minutos
+    public static final int REQUEST_TIMEOUT = 10000;
+    public static final int TOKEN_EXPIRATION_BUFFER = 300000;
 
     // ========== VALIDATION MESSAGES ==========
     public static final String MSG_TOKEN_REQUIRED = "Token não pode ser nulo ou vazio";
     public static final String MSG_REFRESH_TOKEN_REQUIRED = "Refresh token não pode ser nulo ou vazio";
     public static final String MSG_TOKEN_FORMAT = "Token deve estar no formato JWT";
-
-    public static final String BASE_URL = "https://dummyjson.com";
 }

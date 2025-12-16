@@ -15,4 +15,16 @@
         </classes>
     </test>
 
+    <test name="Auth Products Tests">
+        <classes>
+            <class name="com.automation.tests.AuthProductsTests"/>
+        </classes>
+    </test>
+
+    <test name="User API Tests">
+        <classes>
+            <class name="com.automation.tests.UsersPojoTest"/>
+        </classes>
+    </test>
+
 </suite>
