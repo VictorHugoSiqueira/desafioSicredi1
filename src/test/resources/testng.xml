@@ -4,6 +4,8 @@
         <classes>
             <class name="com.automation.tests.UserTests"/>
             <class name="com.automation.tests.UsersPojoTest"/>
+            <class name="com.automation.tests.AuthLoginTests"/>
+            <class name="com.automation.tests.AuthDataDrivenTests"/>
         </classes>
     </test>
 </suite>

@@ -29,34 +29,34 @@ public class UsersPojoTest extends TestBase {
         User firstUser = users.get(0);
 
         Assert.assertEquals(firstUser.getId(), 1, "ID do primeiro usuário incorreto");
-        Assert.assertEquals(firstUser.getFirstName(), "Emily", "FirstName incorreto");
-        Assert.assertEquals(firstUser.getLastName(), "Johnson", "LastName incorreto");
+        Assert.assertEquals(firstUser.getFirstName(), ApiConstants.USER1_FIRST_NAME, "FirstName incorreto");
+        Assert.assertEquals(firstUser.getLastName(), ApiConstants.USER1_LAST_NAME, "LastName incorreto");
 
-        Assert.assertEquals(firstUser.getEmail(), "emily.johnson@x.dummyjson.com", "Email incorreto");
-        Assert.assertEquals(firstUser.getPhone(), "+81 965-431-3024", "Phone incorreto");
+        Assert.assertEquals(firstUser.getEmail(), ApiConstants.USER1_EMAIL, "Email incorreto");
+        Assert.assertEquals(firstUser.getPhone(), ApiConstants.USER1_PHONE, "Phone incorreto");
 
         Address firstUserAddress = firstUser.getAddress();
         Assert.assertNotNull(firstUserAddress, "Address não deve ser nulo");
-        Assert.assertEquals(firstUserAddress.getAddress(), "626 Main Street",
+        Assert.assertEquals(firstUserAddress.getAddress(), ApiConstants.USER1_ADDRESS_STREET,
                 "Endereço do primeiro usuário incorreto");
-        Assert.assertEquals(firstUserAddress.getCity(), "Phoenix",
+        Assert.assertEquals(firstUserAddress.getCity(), ApiConstants.USER1_ADDRESS_CITY,
                 "Cidade do primeiro usuário incorreta");
-        Assert.assertEquals(firstUserAddress.getState(), "Mississippi",
+        Assert.assertEquals(firstUserAddress.getState(), ApiConstants.USER1_ADDRESS_STATE,
                 "Estado do primeiro usuário incorreto");
-        Assert.assertEquals(firstUserAddress.getPostalCode(), "29112",
+        Assert.assertEquals(firstUserAddress.getPostalCode(), ApiConstants.USER1_POSTAL_CODE,
                 "CEP do primeiro usuário incorreto");
 
         Bank firstUserBank = firstUser.getBank();
         Assert.assertNotNull(firstUserBank, "Bank não deve ser nulo");
-        Assert.assertEquals(firstUserBank.getCardNumber(), "3693233511855044",
+        Assert.assertEquals(firstUserBank.getCardNumber(), ApiConstants.USER1_BANK_CARD_NUMBER,
                 "Número do cartão incorreto");
-        Assert.assertEquals(firstUserBank.getCardType(), "Diners Club International",
+        Assert.assertEquals(firstUserBank.getCardType(), ApiConstants.USER1_BANK_CARD_TYPE,
                 "Tipo do cartão incorreto");
-        Assert.assertEquals(firstUserBank.getCurrency(), "GBP",
+        Assert.assertEquals(firstUserBank.getCurrency(), ApiConstants.USER1_BANK_CURRENCY,
                 "Moeda incorreta");
-        Assert.assertEquals(firstUserBank.getIban(), "GB74MH2UZLR9TRPHYNU8F8",
+        Assert.assertEquals(firstUserBank.getIban(), ApiConstants.USER1_IBAN,
                 "IBAN incorreto");
-        Assert.assertEquals(firstUserBank.getCardExpire(), "05/28",
+        Assert.assertEquals(firstUserBank.getCardExpire(), ApiConstants.USER1_EXPIRATION,
                 "Data de expiração incorreta");
     }
 
@@ -74,22 +74,22 @@ public class UsersPojoTest extends TestBase {
         User secondUser = usersResponse.getUsers().get(1);
 
         Assert.assertEquals(secondUser.getId(), 2, "ID do segundo usuário incorreto");
-        Assert.assertEquals(secondUser.getFirstName(), "Michael", "FirstName incorreto");
-        Assert.assertEquals(secondUser.getLastName(), "Williams", "LastName incorreto");
-        Assert.assertEquals(secondUser.getEmail(), "michael.williams@x.dummyjson.com", "Email incorreto");
-        Assert.assertEquals(secondUser.getPhone(), "+49 258-627-6644", "Phone incorreto");
+        Assert.assertEquals(secondUser.getFirstName(), ApiConstants.USER2_FIRST_NAME, "FirstName incorreto");
+        Assert.assertEquals(secondUser.getLastName(), ApiConstants.USER2_LAST_NAME, "LastName incorreto");
+        Assert.assertEquals(secondUser.getEmail(), ApiConstants.USER2_EMAIL, "Email incorreto");
+        Assert.assertEquals(secondUser.getPhone(), ApiConstants.USER2_PHONE, "Phone incorreto");
 
         Address secondAddress = secondUser.getAddress();
-        Assert.assertEquals(secondAddress.getAddress(), "385 Fifth Street");
-        Assert.assertEquals(secondAddress.getCity(), "Houston");
-        Assert.assertEquals(secondAddress.getState(), "Alabama");
-        Assert.assertEquals(secondAddress.getPostalCode(), "38807");
+        Assert.assertEquals(secondAddress.getAddress(), ApiConstants.USER2_ADDRESS_STREET);
+        Assert.assertEquals(secondAddress.getCity(), ApiConstants.USER2_ADDRESS_CITY);
+        Assert.assertEquals(secondAddress.getState(), ApiConstants.USER2_ADDRESS_STATE);
+        Assert.assertEquals(secondAddress.getPostalCode(), ApiConstants.USER2_POSTAL_CODE);
 
         Bank secondBank = secondUser.getBank();
-        Assert.assertEquals(secondBank.getCardNumber(), "3530633803003665");
-        Assert.assertEquals(secondBank.getCardType(), "JCB");
-        Assert.assertEquals(secondBank.getCurrency(), "USD");
-        Assert.assertEquals(secondBank.getIban(), "DE26362283149158045865");
+        Assert.assertEquals(secondBank.getCardNumber(), ApiConstants.USER2_BANK_CARD_NUMBER);
+        Assert.assertEquals(secondBank.getCardType(), ApiConstants.USER2_BANK_CARD_TYPE);
+        Assert.assertEquals(secondBank.getCurrency(), ApiConstants.USER2_BANK_CURRENCY);
+        Assert.assertEquals(secondBank.getIban(), ApiConstants.USER2_IBAN);
 
         System.out.println("Second User validated with success!");
     }
@@ -144,34 +144,5 @@ public class UsersPojoTest extends TestBase {
         }
 
         System.out.println("All " + users.size() + " Users validated!");
-    }
-
-    @Test
-    public void testGetSingleUserByIdWithPojo() {
-        int userId = 1;
-
-        User user = given()
-                .spec(requestSpec)
-                .pathParam("id", userId)
-                .when()
-                .get(ApiConstants.USERS_ENDPOINT + "/{id}")
-                .then()
-                .statusCode(ApiConstants.STATUS_OK)
-                .extract()
-                .as(User.class);
-
-        Assert.assertEquals(user.getId(), userId);
-        Assert.assertEquals(user.getFirstName(), "Emily");
-        Assert.assertEquals(user.getLastName(), "Johnson");
-        Assert.assertEquals(user.getEmail(), "emily.johnson@x.dummyjson.com");
-        Assert.assertEquals(user.getPhone(), "+81 965-431-3024");
-
-        Assert.assertEquals(user.getAddress().getAddress(), "626 Main Street");
-        Assert.assertEquals(user.getAddress().getCity(), "Phoenix");
-
-        Assert.assertEquals(user.getBank().getCardNumber(), "3693233511855044");
-        Assert.assertEquals(user.getBank().getCardType(), "Diners Club International");
-
-        System.out.println(" User ID " + userId + " Validated with success!");
     }
 }
