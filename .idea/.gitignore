@@ -9,6 +9,9 @@ pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup
 
+# Java / Maven
+*.class
+
 # Logs
 logs/
 *.log
@@ -17,3 +20,7 @@ log/
 screenshots/
 videos/
 failed-tests/
+
+# IntelliJ
+.idea/
+*.iml
