@@ -6,57 +6,36 @@
 ![Maven](https://img.shields.io/badge/Maven-3.8%2B-yellow)
 ![GitLab CI/CD](https://img.shields.io/badge/GitLab-CI/CD-green)
 
-Framework de automação de testes de API desenvolvido em Java utilizando RestAssured, TestNG e Maven.
+Framework de automação de testes de API desenvolvido para validação de endpoints REST utilizando Java, RestAssured e TestNG.
 
-## 📋 Índice
+## 📋 Informações do Projeto
 
-- [📌 Visão Geral](#-visão-geral)
-- [✨ Funcionalidades](#-funcionalidades)
-- [🛠️ Tecnologias Utilizadas](#️-tecnologias-utilizadas)
-- [🏗️ Estrutura do Projeto](#️-estrutura-do-projeto)
-- [🚀 Configuração do Ambiente](#-configuração-do-ambiente)
-- [📝 Executando os Testes](#-executando-os-testes)
-- [🧪 Exemplos de Testes](#-exemplos-de-testes)
-- [📊 Relatórios](#-relatórios)
-- [🤝 Contribuindo](#-contribuindo)
-- [📄 Licença](#-licença)
+### **🎯 Objetivo**
+Automatizar testes de endpoints API REST para garantir qualidade, performance e confiabilidade dos serviços.
 
-## 📌 Visão Geral
+### **📊 Cobertura Atual**
+- ✅ Autenticação (`POST /auth/login`)
+- ✅ Usuários (`GET /users`, `GET /users/{id}`)
+- ✅ Validação de status codes
+- ✅ Validação de schemas JSON
+- ✅ Testes data-driven serão executados ao rodar o arquivo AuthDataDrivenTests.java
+- ✅ Performance básica foi testada ao colocar timeouts ao esperar as respostas das requisições
 
-Este projeto implementa um framework completo para automação de testes de APIs REST, seguindo as melhores práticas de desenvolvimento de testes automatizados.
+## 🚀 Como Executar
 
-## ✨ Funcionalidades
+### **Pré-requisitos**
+- Java JDK 11+
+- Maven 3.8+
+- Git
+- IDE (IntelliJ IDEA recomendado)
 
-- ✅ Testes de endpoints REST (GET e POST)
-- ✅ Validação de status codes e response bodies
-- ✅ Suporte a autenticação com Token
-- ✅ POJOs para desserialização de JSON responses
-- ✅ Data-driven testing com TestNG DataProviders
-- ✅ Configuração centralizada de endpoints e constantes
-- ✅ Logging detalhado de requests e responses
+### **🔧 Configuração do Ambiente**
 
-## 🛠️ Tecnologias Utilizadas
+1. **Clone o repositório:**
+```bash
+git clone https://gitlab.com/victorhugosiqueira-group/VictorHugoSiqueira-sicredi.git
+cd VictorHugoSiqueira-sicredi
 
-| Tecnologia | Versão | Finalidade |
-|------------|--------|------------|
-| **Java** | 11+ | Linguagem principal |
-| **RestAssured** | 5.3.0 | Cliente HTTP para testes |
-| **TestNG** | 7.8.0 | Framework de testes |
-| **Maven** | 3.8+ | Gerenciador de dependências |
-| **Jackson** | 2.15.2 | Desserialização JSON |
-| **Gson** | 2.10.1 | Manipulação JSON |
-| **SLF4J** | 2.0.9 | Logging |
-| **Allure** | 2.22.0 | Relatórios (opcional) |
-
-
-## 🚀 Configuração do Ambiente
-
-### Pré-requisitos
-
-1. **Java JDK 11+** - [Download](https://adoptium.net/)
-2. **Maven 3.8+** - [Download](https://maven.apache.org/)
-3. **IntelliJ IDEA** (recomendado) - [Download](https://www.jetbrains.com/idea/)
-4. **Git** - [Download](https://git-scm.com/)
 
 ### Passos de Instalação
 
@@ -79,11 +58,10 @@ mvn test -DsuiteXmlFile=src/test/resources/testng.xml
 bash
 mvn test -Dtest=UsersPojoTest
 
+
+
 ### Autor
 Victor Hugo Siqueira
-
 Email: huggofernandes@hotmail.com
-
 LinkedIn: https://www.linkedin.com/in/victor-fernandes-siqueira/
-
 GitLab: @victorhugosiqueira
