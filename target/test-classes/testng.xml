@@ -1,0 +1,9 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="API Test Suite">
+    <test name="All Tests">
+        <classes>
+            <class name="com.automation.tests.UserTests"/>
+            <class name="com.automation.tests.UsersPojoTest"/>
+        </classes>
+    </test>
+</suite>
