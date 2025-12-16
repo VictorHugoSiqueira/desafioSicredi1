@@ -1,4 +1,4 @@
-# 🚀 Automação de Testes de API com RestAssured
+# 🚀 Automação de Testes de API com RestAssured para Sicredi
 
 ![Java](https://img.shields.io/badge/Java-11%2B-orange)
 ![RestAssured](https://img.shields.io/badge/RestAssured-5.3.0-blue)
