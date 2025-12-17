@@ -19,7 +19,7 @@ public class ProductAddTests extends TestBase {
         ProductRequest newProduct = new ProductRequest(
                 "Perfume Oil",
                 "Mega Discount, Impression of A...",
-                13,          
+                13,
                 8.4,
                 4.26,
                 65,

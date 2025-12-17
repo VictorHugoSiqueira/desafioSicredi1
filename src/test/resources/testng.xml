@@ -7,6 +7,7 @@
             <class name="com.automation.tests.AuthLoginTests"/>
             <class name="com.automation.tests.AuthDataDrivenTests"/>
             <class name="com.automation.tests.AuthProductsTests"/>
+            <class name="com.automation.tests.ProductAddTests"/>
         </classes>
     </test>
 </suite>
