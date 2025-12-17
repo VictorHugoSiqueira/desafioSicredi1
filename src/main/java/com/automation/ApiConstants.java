@@ -1,7 +1,5 @@
 package com.automation;
 
-import java.net.URI;
-
 public class ApiConstants {
 
     public static final String BASE_URL = "https://dummyjson.com";
@@ -18,6 +16,8 @@ public class ApiConstants {
     // Auth Endpoints
     public static final String AUTH_LOGIN = "/auth/login";
     public static final String AUTH_PRODUCTS = "/auth/products";
+    public static final String PRODUCTS_ADD = "/products/add";
+
 
     // Status Codes
     public static final int STATUS_OK = 200;
@@ -63,18 +63,18 @@ public class ApiConstants {
     public static final String USER2_BANK_CURRENCY = "USD";
     public static final String USER2_IBAN = "DE26362283149158045865";
 
-    // Credenciais válidas
+    // VALID CREDENTIALS
     public static final String VALID_USERNAME = "emilys";
     public static final String VALID_PASSWORD = "emilyspass";
     public static final String VALID_EMAIL = "emily.johnson@x.dummyjson.com";
 
-    // Credenciais inválidas
+    // INVALID CREDENTIALS
     public static final String INVALID_USERNAME = "usuario_inexistente";
     public static final String INVALID_PASSWORD = "senha_errada";
     public static final String EMPTY_USERNAME = "";
     public static final String EMPTY_PASSWORD = "";
 
-    // ========== MENSAGENS DE ERRO ==========
+    // ========== ERROR MESSAGES ==========
     public static final String ERROR_INVALID_CREDENTIALS = "Invalid credentials";
     public static final String ERROR_USER_NOT_FOUND = "User not found";
     public static final String ERROR_JWT = "Invalid/Expired Token!";
