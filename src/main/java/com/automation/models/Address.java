@@ -16,6 +16,5 @@ public class Address {
     public String getPostalCode() { return postalCode; }
 
     public String getState() { return state; }
-
 }
 

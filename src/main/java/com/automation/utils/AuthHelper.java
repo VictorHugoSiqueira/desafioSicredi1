@@ -29,7 +29,7 @@ public class AuthHelper {
      * Realiza login e retorna o objeto AuthResponse completo
      */
     public static AuthResponse login(String username, String password) {
-        System.out.println("🔐 Realizando login para usuário: " + username);
+        System.out.println("Realizando login para usuário: " + username);
 
         AuthResponse authResponse = given()
                 .baseUri(com.automation.ApiConstants.BASE_URL)
@@ -71,40 +71,5 @@ public class AuthHelper {
         cachedToken = null;
         tokenExpiryTime = 0;
         System.out.println("🗑Cache de token limpo");
-    }
-
-    /**
-     * Cria header de autorização com Bearer token
-     */
-    public static String getAuthHeader(String token) {
-        return "Bearer " + token;
-    }
-
-    /**
-     * Valida se um token é válido (formato JWT)
-     */
-    public static boolean isValidToken(String token) {
-        if (token == null || token.trim().isEmpty()) {
-            return false;
-        }
-        String[] parts = token.split("\\.");
-        return parts.length == 3;
-    }
-
-    /**
-     * Extrai informações do token (simplificado - para JWT decodificável)
-     */
-    public static String extractTokenInfo(String token) {
-        if (!isValidToken(token)) {
-            return "Token inválido";
-        }
-
-        try {
-            String[] parts = token.split("\\.");
-            String payload = new String(java.util.Base64.getUrlDecoder().decode(parts[1]));
-            return "Token válido. Payload: " + payload.substring(0, Math.min(50, payload.length())) + "...";
-        } catch (Exception e) {
-            return "Token JWT inválido ou não decodificável";
-        }
     }
 }

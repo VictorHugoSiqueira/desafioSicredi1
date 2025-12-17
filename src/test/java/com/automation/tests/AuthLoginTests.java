@@ -30,8 +30,6 @@ public class AuthLoginTests extends TestBase {
 
     @Test(description = "TC-001: Login bem-sucedido com credenciais válidas")
     public void testSuccessfulLogin() {
-        System.out.println("Executando: Login bem-sucedido com credenciais válidas");
-
         Response response = given()
                 .spec(requestSpec)
                 .body(validAuthRequest)
@@ -71,7 +69,6 @@ public class AuthLoginTests extends TestBase {
 
     @Test(description = "TC-002: Login com credenciais inválidas")
     public void testLoginWithInvalidCredentials() {
-        System.out.println(" Executando: Login com credenciais inválidas");
 
         AuthRequest invalidRequest = new AuthRequest(
                 ApiConstants.INVALID_USERNAME,
@@ -85,7 +82,7 @@ public class AuthLoginTests extends TestBase {
                 .post(ApiConstants.AUTH_LOGIN)
                 .then()
                 .log().all()
-                .statusCode(ApiConstants.STATUS_BAD_REQUEST)
+                .statusCode(ApiConstants.STATUS_UNAUTHORIZED)
                 .body("message", equalTo(ApiConstants.ERROR_INVALID_CREDENTIALS));
 
         System.out.println("Login com credenciais inválidas tratado corretamente");
@@ -137,8 +134,6 @@ public class AuthLoginTests extends TestBase {
 
     @Test(description = "TC-005: Login com JSON mal formatado")
     public void testLoginWithMalformedJson() {
-        System.out.println("Executando: Login com JSON mal formatado");
-
         String malformedJson = "{username: 'emilys', password: 'emilyspass'}";
 
         given()
@@ -155,7 +150,6 @@ public class AuthLoginTests extends TestBase {
 
     @Test(description = "TC-006: Valida estrutura completa da resposta")
     public void testValidateCompleteResponseStructure() {
-        System.out.println("Executando: Validação da estrutura da resposta");
 
         given()
                 .spec(requestSpec)
@@ -176,7 +170,6 @@ public class AuthLoginTests extends TestBase {
     }
     @Test(description = "TC-007: Teste com AuthHelper utility")
     public void testAuthHelperUtility() {
-        System.out.println("Executando: Teste do AuthHelper");
 
         AuthResponse authResponse = AuthHelper.login(
                 ApiConstants.VALID_USERNAME,
@@ -203,7 +196,6 @@ public class AuthLoginTests extends TestBase {
 
     @Test(description = "TC-008: Login com diferentes métodos de envio")
     public void testLoginWithDifferentMethods() {
-        System.out.println("Executando: Login com diferentes métodos de envio");
 
         given()
                 .spec(requestSpec)
@@ -224,7 +216,5 @@ public class AuthLoginTests extends TestBase {
                 .post(ApiConstants.AUTH_LOGIN)
                 .then()
                 .statusCode(ApiConstants.STATUS_OK);
-
-        System.out.println("métodos de envio funcionam corretamente");
     }
 }

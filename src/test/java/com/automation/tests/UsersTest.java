@@ -7,7 +7,7 @@ import org.testng.annotations.Test;
 import java.util.List;
 import static io.restassured.RestAssured.given;
 
-public class UsersPojoTest extends TestBase {
+public class UsersTest extends TestBase {
 
     @Test
     public void testGetAllUsersWithPojo() {
@@ -90,8 +90,6 @@ public class UsersPojoTest extends TestBase {
         Assert.assertEquals(secondBank.getCardType(), ApiConstants.USER2_BANK_CARD_TYPE);
         Assert.assertEquals(secondBank.getCurrency(), ApiConstants.USER2_BANK_CURRENCY);
         Assert.assertEquals(secondBank.getIban(), ApiConstants.USER2_IBAN);
-
-        System.out.println("Second User validated with success!");
     }
 
     @Test
