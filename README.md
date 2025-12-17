@@ -38,7 +38,7 @@ Framework de automação de testes de API desenvolvido para validação de endpo
 - ✅ Login bem-sucedido (200 OK)
 - ✅ Credenciais inválidas (400 Bad Request)
 - ✅ Token válido para endpoint protegido (200 OK)
-- ✅ Token inválido/expirado (500 Internal Server Error - inconsistência - de acordo com documentação deveria retornar 401)
+- ❌ Token inválido/expirado (500 Internal Server Error - inconsistência - de acordo com documentação deveria retornar 401)
 - ✅ Token ausente (401 Unauthorized )
 
 #### **Produtos (`/products/*`)**
