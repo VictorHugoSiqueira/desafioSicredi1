@@ -3,15 +3,15 @@
 
     <parameter name="baseUrl" value="https://dummyjson.com"/>
 
-    <test name="Auth Login Tests">
-        <classes>
-            <class name="com.automation.tests.AuthLoginTests"/>
-        </classes>
-    </test>
-
     <test name="Auth Data Driven Tests">
         <classes>
             <class name="com.automation.tests.AuthDataDrivenTests"/>
+        </classes>
+    </test>
+
+    <test name="Auth Login Tests">
+        <classes>
+            <class name="com.automation.tests.AuthLoginTests"/>
         </classes>
     </test>
 
@@ -21,9 +21,21 @@
         </classes>
     </test>
 
+    <test name="Product add Tests">
+        <classes>
+            <class name="com.automation.tests.ProductAddTests"/>
+        </classes>
+    </test>
+
+    <test name="Products Get Tests">
+        <classes>
+            <class name="com.automation.tests.ProductsGetTests"/>
+        </classes>
+    </test>
+
     <test name="User API Tests">
         <classes>
-            <class name="com.automation.tests.UsersPojoTest"/>
+            <class name="com.automation.tests.UsersTest"/>
         </classes>
     </test>
 

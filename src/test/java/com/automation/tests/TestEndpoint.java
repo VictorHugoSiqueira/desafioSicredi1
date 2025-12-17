@@ -8,7 +8,7 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.lessThan;
 
-    public class UserTests extends TestBase {
+    public class TestEndpoint extends TestBase {
 
         @Test
         public void testGetAllUsersSimple() {

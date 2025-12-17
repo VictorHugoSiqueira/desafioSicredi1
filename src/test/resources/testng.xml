@@ -2,12 +2,13 @@
 <suite name="API Test Suite">
     <test name="All Tests">
         <classes>
-            <class name="com.automation.tests.UserTests"/>
-            <class name="com.automation.tests.UsersPojoTest"/>
-            <class name="com.automation.tests.AuthLoginTests"/>
             <class name="com.automation.tests.AuthDataDrivenTests"/>
+            <class name="com.automation.tests.AuthLoginTests"/>
             <class name="com.automation.tests.AuthProductsTests"/>
             <class name="com.automation.tests.ProductAddTests"/>
+            <class name="com.automation.tests.ProductsGetTests"/>
+            <class name="com.automation.tests.UsersTest"/>
+            <class name="com.automation.tests.TestEndpoint"/>
         </classes>
     </test>
 </suite>
